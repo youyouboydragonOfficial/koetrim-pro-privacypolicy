@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>プライバシーポリシー | AI無音カットスタジオ - KoeTrim Pro</title>
+  <meta name="description" content="AI無音カットスタジオ - KoeTrim Pro の公式プライバシーポリシー。100%完全オフライン・ローカルAI処理で、個人情報や動画・音声データを外部へ一切送信しません。" />
+  <link rel="icon" type="image/png" href="./assets/app_icon.png" />
+  <style>
+    :root {
+      --bg: #F4F6F9;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-sub: #475569;
+      --text-muted: #64748B;
+      --blue: #2563EB;
+      --blue-dark: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Top Reading Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #2563EB, #059669);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Ambient Floating Background Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.45;
+      animation: floatOrb 18s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.16), transparent 70%);
+      top: -120px;
+      right: -80px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(5, 150, 105, 0.13), transparent 70%);
+      bottom: -100px;
+      left: -80px;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(26px, 18px) scale(1.06); }
+    }
+
+    /* Sticky Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .brand:hover img {
+      transform: rotate(-4deg) scale(1.06);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--blue);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 24px;
+      animation: heroEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes heroEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .pill-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .pill-blue {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #BFDBFE;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.6);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(5, 150, 105, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 3.2vw, 32px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--text-sub);
+      font-size: 14.5px;
+      margin-bottom: 18px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-2px);
+      border-color: #93C5FD;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.2;
+    }
+
+    .stat-val.emerald {
+      color: var(--emerald);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Live Waveform Visualizer Widget */
+    .visualizer-panel {
+      background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+      border: 1px solid #DBEAFE;
+      border-radius: 14px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vis-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .vis-badge {
+      background: #FFFFFF;
+      border: 1px solid #BFDBFE;
+      color: var(--blue-dark);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    canvas#waveCanvas {
+      width: 100%;
+      height: 128px;
+      display: block;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+    }
+
+    .vis-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .legend-items {
+      display: flex;
+      gap: 12px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      margin-right: 4px;
+    }
+
+    /* Animated Data Flow Architecture Diagram */
+    .flow-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .flow-card h2 {
+      font-size: 19px;
+      margin-bottom: 18px;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1.25fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .flow-node {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .flow-node:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-node.highlight {
+      background: var(--blue-soft);
+      border-color: #93C5FD;
+    }
+
+    .flow-icon {
+      font-size: 24px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .flow-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .flow-desc {
+      font-size: 11.5px;
+      color: var(--text-sub);
+    }
+
+    .flow-connector {
+      width: 48px;
+      height: 4px;
+      background: #DBEAFE;
+      border-radius: 99px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flow-connector::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -18px;
+      width: 18px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--blue);
+      animation: packetMove 1.8s linear infinite;
+    }
+
+    @keyframes packetMove {
+      0% { left: -18px; }
+      100% { left: 48px; }
+    }
+
+    .cloud-block {
+      margin-top: 16px;
+      background: var(--danger-soft);
+      border: 1px dashed #FCA5A5;
+      border-radius: 11px;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .cloud-block strong {
+      color: var(--danger);
+    }
+
+    .zero-bytes {
+      background: #FFFFFF;
+      border: 1px solid #FECACA;
+      color: var(--danger);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      animation: subtleShake 4s ease-in-out infinite;
+    }
+
+    @keyframes subtleShake {
+      0%, 92%, 100% { transform: translateX(0); }
+      94% { transform: translateX(-2px); }
+      96% { transform: translateX(2px); }
+      98% { transform: translateX(-1px); }
+    }
+
+    /* Policy Sections Grid */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .policy-card:hover {
+      transform: translateY(-3px);
+      border-color: #93C5FD;
+      box-shadow: var(--shadow-md);
+    }
+
+    .policy-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-right: 8px;
+    }
+
+    .policy-card h3 {
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .policy-card p,
+    .policy-card li {
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+
+    .policy-card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .policy-card li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+      color: var(--blue-dark);
+    }
+
+    /* FAQ Accordions */
+    .faq-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .faq-section h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .faq-item {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      text-align: left;
+      padding: 14px 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .faq-q:hover {
+      color: var(--blue);
+    }
+
+    .faq-chevron {
+      transition: transform 0.28s ease;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--blue);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease, padding 0.32s ease;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      padding: 0 4px;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 220px;
+      padding: 0 4px 14px;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      padding-top: 10px;
+    }
+
+    footer a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Bilingual toggle helpers */
+    [data-lang="en"] { display: none; }
+    body.lang-en [data-lang="ja"] { display: none; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-en span[data-lang="en"],
+    body.lang-en strong[data-lang="en"] { display: inline; }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+      .flow-connector {
+        width: 4px;
+        height: 28px;
+        margin: 0 auto;
+      }
+      .flow-connector::after {
+        width: 4px;
+        height: 14px;
+        left: 0;
+        top: -14px;
+        animation: packetMoveVertical 1.6s linear infinite;
+      }
+      @keyframes packetMoveVertical {
+        0% { top: -14px; }
+        100% { top: 28px; }
+      }
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <img src="./assets/app_icon.png" alt="KoeTrim Pro Icon" />
+        <div>
+          <span class="brand-title">AI無音カットスタジオ - KoeTrim Pro</span>
+          <span class="brand-sub" data-lang="ja">公式プライバシーポリシー &amp; オフライン安全設計</span>
+          <span class="brand-sub" data-lang="en">Official Privacy Policy &amp; Offline Architecture</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button class="lang-btn active" id="btnJa" type="button">日本語</button>
+          <button class="lang-btn" id="btnEn" type="button">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="pill-row">
+          <span class="pill pill-emerald">
+            <span class="pulse-dot"></span>
+            <span data-lang="ja">100% 完全オフライン動作</span>
+            <span data-lang="en">100% Offline Local Processing</span>
+          </span>
+          <span class="pill pill-blue">
+            <span data-lang="ja">外部送信ゼロ・広告なし</span>
+            <span data-lang="en">Zero Data Collection &amp; No Ads</span>
+          </span>
+        </div>
+
+        <h1 data-lang="ja">あなたの動画と音声は、<br />あなたの PC の外へ一切出ません。</h1>
+        <h1 data-lang="en">Your videos and audio never leave your Windows PC.</h1>
+
+        <p data-lang="ja">
+          <strong>AI無音カットスタジオ - KoeTrim Pro</strong> は、Windows デスクトップ上で完結する買い切り型の動画・音声無音自動カットアプリです。ローカル AI（Silero VAD ONNX）と FFmpeg により、個人情報やメディアファイルを一切インターネットへ送信せず安全に処理します。
+        </p>
+        <p data-lang="en">
+          <strong>KoeTrim Pro</strong> is an offline-first Windows desktop application for automatic silence trimming. Powered locally by Silero VAD (ONNX Runtime) and FFmpeg, it never uploads your media or collects personal telemetry.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-val emerald">0 Bytes</div>
+            <div class="stat-lbl" data-lang="ja">外部サーバーへの送信量</div>
+            <div class="stat-lbl" data-lang="en">Uploaded to external servers</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">100%</div>
+            <div class="stat-lbl" data-lang="ja">端末内ローカル AI 解析</div>
+            <div class="stat-lbl" data-lang="en">On-device local AI analysis</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">0</div>
+            <div class="stat-lbl" data-lang="ja">追跡・広告 SDK の数</div>
+            <div class="stat-lbl" data-lang="en">Tracking or ad SDKs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Local AI Waveform Visualizer -->
+      <div class="visualizer-panel">
+        <div class="vis-header">
+          <span data-lang="ja">ローカル AI 音声検出イメージ</span>
+          <span data-lang="en">Local AI Speech Detection Preview</span>
+          <span class="vis-badge" id="visStateText">ON-DEVICE VAD</span>
+        </div>
+        <canvas id="waveCanvas" width="420" height="128" aria-label="Animated audio waveform visualization"></canvas>
+        <div class="vis-legend">
+          <div class="legend-items">
+            <span><span class="legend-dot" style="background:#2563EB;"></span><span data-lang="ja">話し声（保持）</span><span data-lang="en">Speech (Kept)</span></span>
+            <span><span class="legend-dot" style="background:#CBD5E1;"></span><span data-lang="ja">無音（カット）</span><span data-lang="en">Silence (Trimmed)</span></span>
+          </div>
+          <span>Silero ONNX</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Data Flow Diagram -->
+    <section class="flow-card reveal">
+      <div class="section-kicker">DATA ARCHITECTURE</div>
+      <h2 data-lang="ja">データの処理フロー（完全ローカル完結構造）</h2>
+      <h2 data-lang="en">Local-Only Data Flow Architecture</h2>
+
+      <div class="flow-grid">
+        <div class="flow-node">
+          <span class="flow-icon">🎬</span>
+          <div class="flow-title" data-lang="ja">1. ユーザー指定ファイル</div>
+          <div class="flow-title" data-lang="en">1. User-Selected Media</div>
+          <div class="flow-desc" data-lang="ja">MP4 / MOV / MKV / MP3 / WAV 等<br />選択したファイルのみ読み込み</div>
+          <div class="flow-desc" data-lang="en">MP4 / MOV / MKV / MP3 / WAV<br />Read strictly on user action</div>
+        </div>
+
+        <div class="flow-connector" aria-hidden="true"></div>
+
+        <div class="flow-node highlight">
+          <span class="flow-icon">🧠</span>
+          <div class="flow-title" data-lang="ja">2. PC 内ローカル処理エンジン</div>
+          <div class="flow-title" data-lang="en">2. On-Device Processing Engine</div>
+          <div class="flow-desc" data-lang="ja">同梱の Silero VAD（ONNX）と FFmpeg が<br />メモリ・一時領域のみで解析・結合</div>
+          <div class="flow-desc" data-lang="en">Bundled Silero VAD (ONNX) &amp; FFmpeg<br />process locally with zero network calls</div>
+        </div>
+
+        <div class="flow-connector" aria-hidden="true"></div>
+
+        <div class="flow-node">
+          <span class="flow-icon">💾</span>
+          <div class="flow-title" data-lang="ja">3. ローカルフォルダへ書き出し</div>
+          <div class="flow-title" data-lang="en">3. Local Output Export</div>
+          <div class="flow-desc" data-lang="ja">カット済み動画・音声・EDL / XML を<br />指定したローカル先へ直接保存</div>
+          <div class="flow-desc" data-lang="en">Trimmed video/audio &amp; EDL/XML<br />saved directly to your disk</div>
+        </div>
+      </div>
+
+      <div class="cloud-block">
+        <div>
+          <strong>🚫 <span data-lang="ja">外部クラウド・開発者サーバーへの通信ルートなし：</span><span data-lang="en">No Cloud / Telemetry Connection:</span></strong>
+          <span data-lang="ja">音声認識 API・クラッシュ収集・アクセス解析サーバー等への通信機能自体を実装していません。</span>
+          <span data-lang="en">No external speech APIs, analytics beacons, or crash reporting endpoints exist in the application.</span>
+        </div>
+        <span class="zero-bytes">NETWORK UPLOAD: 0 BYTES</span>
+      </div>
+    </section>
+
+    <!-- Policy Details -->
+    <section class="policy-grid">
+      <article class="policy-card reveal">
+        <h3><span class="card-num">1</span><span data-lang="ja">収集しない情報（ゼロ収集宣言）</span><span data-lang="en">Information We Do Not Collect</span></h3>
+        <p data-lang="ja">本アプリは、以下の情報を含め、ユーザーの個人情報や利用データを一切収集・保存・送信しません。</p>
+        <p data-lang="en">KoeTrim Pro does not collect, store remotely, or transmit any personal or usage information, including:</p>
+        <ul>
+          <li data-lang="ja">氏名、メールアドレス、アカウント情報、端末識別子（IP アドレス・MAC アドレス等）</li>
+          <li data-lang="en">Names, email addresses, account IDs, IP addresses, or hardware identifiers</li>
+          <li data-lang="ja">ユーザーが読み込んだ動画・音声ファイルの内容、音声データ、文字起こし情報</li>
+          <li data-lang="en">Contents of any video or audio files processed by the user</li>
+          <li data-lang="ja">操作履歴、クラッシュログの自動送信、広告トラッキングデータ</li>
+          <li data-lang="en">Usage telemetry, automated crash uploads, or advertising identifiers</li>
+        </ul>
+      </article>
+
+      <article class="policy-card reveal">
+        <h3><span class="card-num">2</span><span data-lang="ja">完全オフライン・ローカル AI 処理</span><span data-lang="en">Offline Local AI Processing</span></h3>
+        <p data-lang="ja">
+          無音区間の検出（Silero VAD ONNX モデルによる話し声判定・dB 音量判定）および動画・音声のカット結合処理（同梱の FFmpeg / FFprobe）は、すべてユーザーの Windows PC 内部でオフライン実行されます。
+        </p>
+        <p data-lang="en">
+          Silence detection (Silero VAD ONNX voice activity detection and dB threshold scanning) as well as media trimming and concatenation (bundled FFmpeg / FFprobe) run strictly offline inside your Windows PC.
+        </p>
+      </article>
+
+      <article class="policy-card reveal">
+        <h3><span class="card-num">3</span><span data-lang="ja">端末内（ローカル）に保存されるデータ</span><span data-lang="en">Data Stored Locally on Your Device</span></h3>
+        <p data-lang="ja">アプリの設定保持と処理時の安全動作のため、以下のデータのみをユーザー PC 内の専用フォルダ <code>%LOCALAPPDATA%\SilenceCutterAI</code> に保存します。</p>
+        <p data-lang="en">For user preferences and safe media processing, the app stores local-only files exclusively inside <code>%LOCALAPPDATA%\SilenceCutterAI</code>:</p>
+        <ul>
+          <li data-lang="ja"><code>settings.json</code>：検出モード・感度・余白秒数・前回参照フォルダ等の設定値</li>
+          <li data-lang="en"><code>settings.json</code>: Saved detection parameters, output preferences, and last folder path</li>
+          <li data-lang="ja"><code>temp\</code>：書き出し処理中の一時クリップ（処理完了・中断時に自動削除されます。15秒テストプレビューのみ次回起動前まで保持）</li>
+          <li data-lang="en"><code>temp\</code>: Temporary working clips during export (automatically deleted upon completion or cancellation)</li>
+          <li data-lang="ja"><code>logs\</code>：自己診断用の簡易ローカルログ（外部へ自動送信されることはありません）</li>
+          <li data-lang="en"><code>logs\</code>: Local diagnostic log (never transmitted externally)</li>
+        </ul>
+      </article>
+
+      <article class="policy-card reveal">
+        <h3><span class="card-num">4</span><span data-lang="ja">ファイルへのアクセス権限</span><span data-lang="en">File System Access Scope</span></h3>
+        <p data-lang="ja">
+          本アプリが読み取るファイルは、ユーザーが画面上でドラッグ＆ドロップまたはファイル選択ダイアログから明示的に指定したメディアファイル（MP4 / MOV / MKV / AVI / WebM / MP3 / WAV / M4A / FLAC / OGG）のみです。指定外の個人ファイルやシステムフォルダをスキャンすることはありません。
+        </p>
+        <p data-lang="en">
+          The application only reads files explicitly selected by the user via drag-and-drop or the file picker (MP4, MOV, MKV, AVI, WebM, MP3, WAV, M4A, FLAC, OGG) and writes outputs only to the destination chosen by the user.
+        </p>
+      </article>
+
+      <article class="policy-card reveal">
+        <h3><span class="card-num">5</span><span data-lang="ja">広告・第三者提供・決済情報</span><span data-lang="en">Ads, Third Parties &amp; Payments</span></h3>
+        <ul>
+          <li data-lang="ja">広告表示やサードパーティ製アナリティクス SDK は一切組み込んでいません。</li>
+          <li data-lang="en">No advertising networks or third-party analytics SDKs are included.</li>
+          <li data-lang="ja">購入・決済処理は各販売プラットフォーム（Microsoft Store 等）によって安全に管理され、開発者がクレジットカード番号等の決済情報を取得することはありません。</li>
+          <li data-lang="en">Purchases and billing are handled solely by the distribution platform (e.g., Microsoft Store); the developer never accesses payment details.</li>
+        </ul>
+      </article>
+
+      <article class="policy-card reveal">
+        <h3><span class="card-num">6</span><span data-lang="ja">データの削除・お問い合わせ</span><span data-lang="en">Data Deletion &amp; Contact</span></h3>
+        <p data-lang="ja">
+          アプリをアンインストールし、必要に応じて <code>%LOCALAPPDATA%\SilenceCutterAI</code> フォルダを削除することで、端末内の設定・一時ファイルもすべて完全に消去できます。
+        </p>
+        <p data-lang="en">
+          Uninstalling the app and optionally deleting <code>%LOCALAPPDATA%\SilenceCutterAI</code> completely removes all locally stored settings and temporary files.
+        </p>
+        <p style="margin-top:8px;">
+          <strong data-lang="ja">開発・お問い合わせ先：</strong><strong data-lang="en">Developer Contact:</strong>
+          KoeTrim Studio（GitHub: <code>youyouboydragonOfficial</code>）
+        </p>
+      </article>
+
+      <article class="policy-card full reveal">
+        <h3><span class="card-num">7</span><span data-lang="ja">同梱オープンソースソフトウェア・改定について</span><span data-lang="en">Open-Source Components &amp; Policy Updates</span></h3>
+        <p data-lang="ja">
+          本アプリはローカル実行のために Silero VAD（MIT License）、ONNX Runtime（MIT License）、FFmpeg / FFprobe、PySide6（LGPL）、NumPy（BSD License）等のオープンソース技術を利用しています。いずれもユーザー端末内でのオフライン処理のみに動作し、外部へデータを送信しません。<br />
+          法令の改正や機能追加に伴い本プライバシーポリシーを改定する場合は、本ページにて速やかに告知します。
+        </p>
+        <p data-lang="en">
+          KoeTrim Pro bundles open-source components including Silero VAD (MIT), ONNX Runtime (MIT), FFmpeg / FFprobe, PySide6 (LGPL), and NumPy (BSD) solely for local offline execution. Any updates to this policy will be published directly on this page.
+        </p>
+        <p style="margin-top:8px; font-weight:700; color: var(--text);">
+          <span data-lang="ja">最終改定日：2026年11月28日</span>
+          <span data-lang="en">Last Updated: November 28, 2026</span>
+        </p>
+      </article>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section reveal">
+      <h2 data-lang="ja">プライバシーに関するよくある質問</h2>
+      <h2 data-lang="en">Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span data-lang="ja">機密性の高い会議録画や未公開の収録音声を入れても安全ですか？</span>
+          <span data-lang="en">Is it safe to process confidential recordings or unreleased voiceovers?</span>
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-a">
+          <span data-lang="ja">はい、安全です。AI 解析モデル（silero_vad.onnx）と FFmpeg はすべてアプリに同梱されており、インターネットを切断した状態（機内モード等）でもまったく同じように動作します。</span>
+          <span data-lang="en">Yes. Both Silero VAD and FFmpeg are bundled locally inside the app and run identically even with Wi-Fi / internet completely disconnected.</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span data-lang="ja">入力した動画や MP3 ファイルが自動で上書きされることはありますか？</span>
+          <span data-lang="en">Will my original video or MP3 files ever be overwritten?</span>
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-a">
+          <span data-lang="ja">いいえ、元のファイルは読み取り専用で参照し、書き出し時は末尾に <code>_cut</code> を付けた別ファイル（既存の場合は <code>_cut_2</code> 等）として新規保存します。</span>
+          <span data-lang="en">No. Source files are read-only; exported outputs are saved as new files with a <code>_cut</code> suffix (or <code>_cut_2</code>, etc., to avoid collisions).</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span data-lang="ja">インストールフォルダ以外のどこに設定が保存されますか？</span>
+          <span data-lang="en">Where are app settings and temporary files stored?</span>
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-a">
+          <span data-lang="ja">Windows 標準のユーザー専用領域 <code>%LOCALAPPDATA%\SilenceCutterAI</code> のみに保存されます。レジストリやシステムフォルダを汚さずクリーンに管理できます。</span>
+          <span data-lang="en">Exclusively in the standard Windows user directory <code>%LOCALAPPDATA%\SilenceCutterAI</code>, keeping the installation directory read-only and clean.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        © 2026 KoeTrim Studio — AI無音カットスタジオ - KoeTrim Pro
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // 1. Scroll progress bar
+      const progressEl = document.getElementById("scrollProgress");
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressEl.style.width = pct + "%";
+      }, { passive: true });
+
+      // 2. Language toggle (JA / EN)
+      const btnJa = document.getElementById("btnJa");
+      const btnEn = document.getElementById("btnEn");
+      function setLang(lang) {
+        if (lang === "en") {
+          document.body.classList.add("lang-en");
+          btnEn.classList.add("active");
+          btnJa.classList.remove("active");
+          document.documentElement.lang = "en";
+        } else {
+          document.body.classList.remove("lang-en");
+          btnJa.classList.add("active");
+          btnEn.classList.remove("active");
+          document.documentElement.lang = "ja";
+        }
+      }
+      btnJa.addEventListener("click", () => setLang("ja"));
+      btnEn.addEventListener("click", () => setLang("en"));
+
+      // 3. Scroll-reveal IntersectionObserver
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("visible"));
+      }
+
+      // 4. FAQ Accordion
+      document.querySelectorAll(".faq-q").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          item.classList.toggle("open");
+        });
+      });
+
+      // 5. Live Animated Local AI Waveform Visualizer
+      const canvas = document.getElementById("waveCanvas");
+      const ctx = canvas.getContext("2d");
+      const stateBadge = document.getElementById("visStateText");
+      const barCount = 46;
+      let phase = 0;
+
+      // Pattern: speech burst, silent gap, speech burst, silent gap, speech burst
+      function isSpeechZone(normPos) {
+        return (
+          (normPos >= 0.06 && normPos <= 0.28) ||
+          (normPos >= 0.41 && normPos <= 0.65) ||
+          (normPos >= 0.77 && normPos <= 0.94)
+        );
+      }
+
+      function drawWave() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const scanX = ((phase * 0.42) % 1.0) * w;
+        const scanNorm = scanX / w;
+        const scanningSpeech = isSpeechZone(scanNorm);
+        stateBadge.textContent = scanningSpeech ? "SPEECH DETECTED" : "SILENCE TRIMMED";
+        stateBadge.style.color = scanningSpeech ? "#1D4ED8" : "#64748B";
+        stateBadge.style.borderColor = scanningSpeech ? "#93C5FD" : "#CBD5E1";
+
+        const step = w / barCount;
+        const barW = Math.max(4, step - 3.2);
+        const midY = h / 2;
+
+        for (let i = 0; i < barCount; i++) {
+          const norm = i / barCount;
+          const speech = isSpeechZone(norm);
+          const wave1 = Math.sin(phase * 3.1 + i * 0.55);
+          const wave2 = Math.cos(phase * 2.2 - i * 0.35);
+          const amp = speech
+            ? 24 + Math.abs(wave1 * 0.65 + wave2 * 0.35) * 34
+            : 4 + Math.abs(wave1) * 3;
+
+          const x = i * step + 1.6;
+          const y = midY - amp;
+          const barH = amp * 2;
+
+          if (speech) {
+            ctx.fillStyle = x < scanX ? "#2563EB" : "#60A5FA";
+          } else {
+            ctx.fillStyle = x < scanX ? "#E2E8F0" : "#CBD5E1";
+          }
+
+          ctx.beginPath();
+          ctx.roundRect(x, y, barW, barH, 3);
+          ctx.fill();
+        }
+
+        // Scanning playhead line
+        ctx.strokeStyle = scanningSpeech ? "#1D4ED8" : "#059669";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(scanX, 8);
+        ctx.lineTo(scanX, h - 8);
+        ctx.stroke();
+
+        phase += 0.014;
+        requestAnimationFrame(drawWave);
+      }
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        requestAnimationFrame(drawWave);
+      } else {
+        drawWave();
+      }
+    })();
+  </script>
+</body>
+</html>
